@@ -55,15 +55,27 @@ document.addEventListener('DOMContentLoaded', () => {
             const btn = bookingForm.querySelector('button');
             const originalText = btn.innerText;
             
+            // Disable button
             btn.disabled = true;
             btn.innerText = 'Отправка...';
+            btn.classList.add('opacity-75');
             
             // Simulate API call
             setTimeout(() => {
-                alert('Спасибо! Ваша заявка принята. Администратор свяжется с вами в ближайшее время.');
+                btn.innerText = 'Заявка отправлена!';
+                btn.classList.remove('bg-primary', 'hover:bg-yellow-600');
+                btn.classList.add('bg-green-600', 'hover:bg-green-700');
+                
+                // Reset form
                 bookingForm.reset();
-                btn.innerText = originalText;
-                btn.disabled = false;
+                
+                // Reset button after delay
+                setTimeout(() => {
+                    btn.disabled = false;
+                    btn.innerText = originalText;
+                    btn.classList.remove('bg-green-600', 'hover:bg-green-700', 'opacity-75');
+                    btn.classList.add('bg-primary', 'hover:bg-yellow-600');
+                }, 3000);
             }, 1500);
         });
     }
